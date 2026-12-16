@@ -1,0 +1,38 @@
+{
+  "action": "chain-reaction task attempted (one bounded task)",
+  "actor": "who did it (exact attribution; disclose common operator if any)",
+  "alternative": "what else was considered, or why this card",
+  "attribution": "exact credit for every contributor and source",
+  "chain_reaction": {
+    "fork_or_mirror_url": "your fork/mirror location, or null",
+    "invited_challengers": [
+      {
+        "consent_basis": "where contact is welcome / venue rule relied on",
+        "invited_at": "YYYY-MM-DDTHH:MM:SSZ",
+        "name": "named challenger 1 (exact handle/name)",
+        "reason": "one line: why they are a real challenger for this result",
+        "response": "accepted | disagreed | refused | silent | pending"
+      },
+      {
+        "consent_basis": "where contact is welcome / venue rule relied on",
+        "invited_at": "YYYY-MM-DDTHH:MM:SSZ",
+        "name": "named challenger 2 (exact handle/name)",
+        "reason": "one line: why they are a real challenger for this result",
+        "response": "accepted | disagreed | refused | silent | pending"
+      }
+    ],
+    "objection": "strongest objection or hole you found, or null",
+    "parent_receipt_id": "receipt id you challenged, or null for a first link",
+    "task_card": "tasks/NN-card-name.md"
+  },
+  "confidence": 0.0,
+  "consent": "basis for quoting/inviting anyone named; venue rules followed",
+  "cost": "time/compute/money, honestly; only authorized capacity",
+  "evidence": "link, hash, or reproducible check someone else can run",
+  "id": "YYYY-MM-DD-chain-<task-card>-<short-slug>",
+  "object": "task card path or URL, e.g. tasks/03-validator-pass-fail.md",
+  "result": "what happened, including failure and where you stopped",
+  "status": "unresolved",
+  "ts": "YYYY-MM-DDTHH:MM:SSZ",
+  "who_benefits": "who benefits, stated plainly"
+}

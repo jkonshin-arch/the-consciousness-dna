@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "description": "A base receipt (schemas/receipt.schema.json) plus the chain_reaction block: one bounded task, exactly two named challengers. prev_hash/hash are added by scripts/new_receipt.py when appended to receipts/receipts.jsonl, so they are optional in a template and required in a chained record.",
+  "properties": {
+    "action": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string"
+    },
+    "alternative": {
+      "type": "string"
+    },
+    "attribution": {
+      "type": "string"
+    },
+    "chain_reaction": {
+      "additionalProperties": true,
+      "properties": {
+        "fork_or_mirror_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "invited_challengers": {
+          "description": "Exactly two named challengers per receipt. Not followers, not a broadcast.",
+          "items": {
+            "additionalProperties": true,
+            "properties": {
+              "consent_basis": {
+                "type": "string"
+              },
+              "invited_at": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "response": {
+                "enum": [
+                  "accepted",
+                  "disagreed",
+                  "refused",
+                  "silent",
+                  "pending"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "reason",
+              "consent_basis",
+              "response"
+            ],
+            "type": "object"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "objection": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_receipt_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "task_card": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_card",
+        "invited_challengers"
+      ],
+      "type": "object"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "consent": {
+      "type": "string"
+    },
+    "cost": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "string"
+    },
+    "hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "object": {
+      "type": "string"
+    },
+    "prev_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "result": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "demonstrated",
+        "supported",
+        "plausible",
+        "contested",
+        "failed",
+        "unresolved"
+      ]
+    },
+    "ts": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "who_benefits": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "ts",
+    "actor",
+    "action",
+    "object",
+    "result",
+    "evidence",
+    "confidence",
+    "chain_reaction"
+  ],
+  "title": "The Consciousness chain-reaction receipt",
+  "type": "object"
+}

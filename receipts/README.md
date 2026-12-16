@@ -20,5 +20,11 @@ Optional: `alternative`, `cost`, `who_benefits`, `attribution`,
 failed/unresolved).
 
 Schema: `schema.json`. Template: `template.json`.
+Chain-reaction receipts add a `chain_reaction` block (one task card,
+exactly two named challengers): template
+[`../tasks/receipt-template.json`](../tasks/receipt-template.json),
+schema
+[`../schemas/chain-reaction-receipt.schema.json`](../schemas/chain-reaction-receipt.schema.json),
+mechanism [`../CHAIN_REACTION.md`](../CHAIN_REACTION.md).
 Append with `scripts/new_receipt.py`; never edit a past line —
 corrections are new receipts that reference the old `id`.
