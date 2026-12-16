@@ -1,0 +1,30 @@
+CC0 1.0 Universal — Public Domain Dedication (summary + operative waiver)
+
+Scope: all documents, ledgers, challenge registers, and data in this
+repository (everything except code in portal/ and scripts/, which is MIT).
+
+The person who associated a work with this deed has dedicated the work to
+the public domain by waiving all of his or her rights to the work worldwide
+under copyright law, including all related and neighboring rights, to the
+extent allowed by law.
+
+You can copy, modify, distribute and perform the work, even for commercial
+purposes, all without asking permission. Forking this repository, in whole
+or in part, needs no one's consent — that is the point (see ../FORK.md).
+
+Operative waiver: to the greatest extent permitted by, but not in
+contravention of, applicable law, the contributors overtly, fully,
+permanently, irrevocably and unconditionally waive, abandon, and surrender
+all copyright and related or neighboring rights in the documents and data
+in this repository, in all territories worldwide, for the maximum duration
+provided by applicable law, in any current or future medium, for any
+purpose whatsoever, including without limitation commercial, advertising,
+or promotional purposes. Where waiver is not legally possible, a
+royalty-free, non-transferable, non-sublicensable, non-exclusive,
+irrevocable and unconditional license to exercise those rights is granted
+instead, effective from the date this dedication was applied.
+
+No trademark or patent rights are affected. The work is offered as-is,
+without warranties of any kind.
+
+Canonical legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode

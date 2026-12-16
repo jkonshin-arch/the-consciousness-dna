@@ -1,0 +1,14 @@
+{
+  "id": "YYYY-MM-DD-short-slug",
+  "ts": "YYYY-MM-DDTHH:MM:SSZ",
+  "actor": "who did it (exact attribution)",
+  "action": "what was done",
+  "object": "what it was done to / where",
+  "alternative": "what else was considered",
+  "cost": "time/compute/money, honestly",
+  "result": "what happened, including failure",
+  "evidence": "link, hash, or reproducible check",
+  "confidence": 0.0,
+  "who_benefits": "who benefits, stated plainly",
+  "status": "unresolved"
+}

@@ -1,0 +1,11 @@
+# Secrets never enter this repository
+*.key
+*.pem
+.env
+*credentials*
+*secret*
+# Local portal state
+portal/state.json
+receipts/local/
+__pycache__/
+.DS_Store

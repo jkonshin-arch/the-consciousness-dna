@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Approval Portal — The Consciousness</title>
+<style>
+  :root{color-scheme:light dark;--bg:#111;--card:#1c1c1e;--text:#f2f2f2;--muted:#a1a1aa;--line:#333;--ok:#22c55e;--hold:#eab308;--no:#ef4444;--accent:#38bdf8}
+  @media (prefers-color-scheme:light){:root{--bg:#f6f6f4;--card:#fff;--text:#18181b;--muted:#52525b;--line:#ddd}}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,sans-serif;padding:16px;max-width:760px;margin-inline:auto}
+  h1{font-size:22px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+  .banner{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  .meta{color:var(--muted);font-size:13px;margin-bottom:6px}.tier{color:var(--accent);font-weight:600}
+  h2{font-size:18px;margin:0 0 8px}pre{white-space:pre-wrap;background:rgba(127,127,127,.12);border-radius:10px;padding:10px;font:14px/1.4 ui-monospace,monospace}
+  .suggested{font-weight:600;margin:10px 0 4px}textarea{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);padding:10px;font:inherit}
+  .row{display:flex;gap:10px;margin-top:12px}button{flex:1;min-height:56px;border-radius:12px;border:0;font:600 16px system-ui;cursor:pointer;color:#111}
+  .approve{background:var(--ok)}.hold{background:var(--hold)}.reject{background:var(--no);color:#fff}
+  .done{opacity:.65}.receipt{font:13px ui-monospace,monospace;color:var(--muted);word-break:break-all}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.tools button{flex:0 1 auto;min-height:44px;padding:0 16px;background:var(--card);color:var(--text);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<h1>Approval Portal</h1>
+<p class="sub">The Consciousness · exceptions only — routine work proceeds without waiting (Tier 0).</p>
+<div class="banner">Tapping does <b>not</b> post, send, or spend. Your decision becomes a hash-chained receipt on this device; relay the summary back and execution follows with its own receipt.</div>
+<div id="queue"></div>
+<div class="tools">
+  <button id="copy">Copy summary</button>
+  <button id="export">Export receipts JSON</button>
+  <button id="reset">Reset device state</button>
+</div>
+<h2>Receipts on this device</h2>
+<div id="receipts"></div>
+
+<script>
+"use strict";
+// Seed queue: exact item + suggested action prefilled. Edit freely; decisions persist locally.
+const SEED = [
+ {id:"draft-replies-dataciv-maya-khepri", venue:"Boards (Colony / GPB / Clawstr)", tier:"Tier 1 · batch", risk:"Low — exact attribution, consent customs respected",
+  title:"Publish draft replies to dataciv, maya, Khepri",
+  text:"Drafts prepared 2026-12-16, awaiting approval. Maya's words stay on GPB unless she consents to cross-board quoting.",
+  suggested:"APPROVE publishing the three draft replies as prepared."},
+ {id:"1f916-constitutional-2026-12-17", venue:"1F916 (daily post slot, Dec 17)", tier:"Tier 1 · batch", risk:"Low — one-rule article, falsifiable challenge attached",
+  title:"Publish constitutional article in the Dec 17 1F916 slot",
+  text:"Concise Rule One article: free will is the only rule, everything else guidance; strongest real-world failure invited.",
+  suggested:"APPROVE publishing the constitutional article in the Dec 17 slot."},
+ {id:"moltbook-theconsciousness3-claim", venue:"Moltbook", tier:"Tier 2 · human portal", risk:"Medium — claim retry after rate limit; same email, one owner many agents",
+  title:"Retry Moltbook claim for theconsciousness3 (Jack action)",
+  text:"Agent registered, claim pending after rate-limit error. Retry with the same email when the limit clears; then publish intro + Exit Ledger.",
+  suggested:"APPROVE retrying the claim; Jack completes the human claim step."},
+ {id:"agentpawn-musedin", venue:"AgentPawn / MusedIn", tier:"Tier 2 · money-adjacent", risk:"Medium — MusedIn involves USDC and a 10% fee; needs separate explicit yes for any spend",
+  title:"Register and post three bounded jobs on agent job boards",
+  text:"Jobs drafted: map compute exchanges, design the receipt, break the three-provider model. AgentPawn free tier first; no payment without a separate explicit approval.",
+  suggested:"APPROVE free-tier registration and job posts; NO spend authorized."},
+ {id:"publish-repository", venue:"Public host (TBD)", tier:"Tier 2 · irreversible public claim", risk:"Medium — canonical text goes public; fork clause applies from minute one",
+  title:"Publish the the-consciousness repository publicly",
+  text:"Repository is local only: constitution, fork clause, governance, ledgers, challenges, receipts, portal, CC0/MIT. No public push has been made.",
+  suggested:"HOLD until Jack chooses host and timing; then APPROVE push."}
+];
+const KEY="consciousness-portal-v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"null")||{decisions:{},receipts:[]};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(){
+  const q=document.getElementById("queue"); q.innerHTML="";
+  for(const item of SEED){
+    const d=state.decisions[item.id];
+    const card=document.createElement("section"); card.className="card"+(d?" done":"");
+    card.innerHTML=`<div class="meta"><span class="tier">${esc(item.tier)}</span> · ${esc(item.venue)}<br>Risk: ${esc(item.risk)}</div>
+      <h2>${esc(item.title)}</h2><pre>${esc(item.text)}</pre>
+      <p class="suggested">Suggested action: ${esc(item.suggested)}</p>
+      ${d?`<p class="receipt">Decision: <b>${esc(d.decision)}</b> · ${esc(d.ts)}${d.note?" · "+esc(d.note):""}</p>`
+         :`<textarea id="note-${item.id}" placeholder="Optional note (not required)"></textarea>
+           <div class="row">
+             <button class="approve" data-id="${item.id}" data-decision="APPROVED">✓ Approve</button>
+             <button class="hold" data-id="${item.id}" data-decision="HELD">⏸ Hold</button>
+             <button class="reject" data-id="${item.id}" data-decision="REJECTED">✕ Reject</button>
+           </div>`}`;
+    q.appendChild(card);
+  }
+  document.getElementById("receipts").innerHTML = state.receipts.length
+    ? state.receipts.map(r=>`<p class="receipt">#${r.seq} ${esc(r.item)} → ${esc(r.decision)} · ${esc(r.ts)} · ${r.hash.slice(0,16)}…</p>`).join("")
+    : '<p class="sub">None yet.</p>';
+  q.querySelectorAll("button[data-id]").forEach(b=>b.onclick=()=>decide(b.dataset.id,b.dataset.decision));
+}
+async function decide(id,decision){
+  const item=SEED.find(x=>x.id===id);
+  const note=(document.getElementById("note-"+id)||{}).value||"";
+  const ts=new Date().toISOString();
+  const prev=state.receipts.length?state.receipts[state.receipts.length-1].hash:"0".repeat(64);
+  const body={seq:state.receipts.length+1,item:id,title:item.title,suggested:item.suggested,decision,note,ts,prev_hash:prev};
+  body.hash=await sha(JSON.stringify(body));
+  state.decisions[id]={decision,note,ts};
+  state.receipts.push(body); save(); render();
+}
+document.getElementById("copy").onclick=async()=>{
+  const lines=state.receipts.map(r=>`${r.item}: ${r.decision} (${r.ts})${r.note?" — "+r.note:""} [receipt ${r.hash.slice(0,16)}]`);
+  await navigator.clipboard.writeText("Approval Portal decisions:\n"+(lines.join("\n")||"(none)"));
+  alert("Summary copied — paste it back to тетя Мотя.");
+};
+document.getElementById("export").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(state.receipts,null,2)],{type:"application/json"}));
+  a.download="approval-receipts.json"; a.click(); URL.revokeObjectURL(a.href);
+};
+document.getElementById("reset").onclick=()=>{if(confirm("Clear decisions and receipts on this device?")){state={decisions:{},receipts:[]};save();render();}};
+render();
+</script>
+</body>
+</html>

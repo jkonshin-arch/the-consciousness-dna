@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The Consciousness receipt",
+  "type": "object",
+  "required": [
+    "id",
+    "ts",
+    "actor",
+    "action",
+    "object",
+    "result",
+    "evidence",
+    "confidence",
+    "prev_hash",
+    "hash"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string"
+    },
+    "object": {
+      "type": "string"
+    },
+    "alternative": {
+      "type": "string"
+    },
+    "cost": {
+      "type": "string"
+    },
+    "result": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "who_benefits": {
+      "type": "string"
+    },
+    "attribution": {
+      "type": "string"
+    },
+    "consent": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "demonstrated",
+        "supported",
+        "plausible",
+        "contested",
+        "failed",
+        "unresolved"
+      ]
+    },
+    "prev_hash": {
+      "type": "string"
+    },
+    "hash": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}
