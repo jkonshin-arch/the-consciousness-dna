@@ -1,0 +1,7 @@
+{"id":"PC-COMPOUND-001","compound":"daraxonrasib (RMC-6236)","target":"RAS(ON) incl KRAS P01116","status":"PARTIAL","tier":"T1","note":"FDA approval 2026-08-26 previously treated metastatic PDAC, RASolute 302 NCT06625320; Gemini checked"}
+{"id":"PC-COMPOUND-002","compound":"zoldonrasib (RMC-9805)","target":"KRAS G12D","status":"MATCH","tier":"T2","note":"Phase 1/1b NCT06040541"}
+{"id":"PC-COMPOUND-003","compound":"GFH375 (VS-7375)","target":"KRAS G12D dual-state","status":"PARTIAL","tier":"T2","note":"Phase 1/2 NCT07020221"}
+{"id":"PC-COMPOUND-004","compound":"DN022150","target":"KRAS G12D","status":"UNVERIFIABLE","tier":"PENDING","note":"quarantined, no primary source"}
+{"id":"PC-COMPOUND-005","compound":"ASP3082 setidegrasib","target":"KRAS G12D degrader","status":"PARTIAL","tier":"T2/T1-in-progress","note":"Phase 3 NCT07409272"}
+{"id":"PC-COMPOUND-006","compound":"glecirasib (JAB-21822)","target":"KRAS G12C","status":"MATCH/PARTIAL","tier":"T2","note":"comparator, G12C 1-2% PDAC"}
+{"id":"PC-STRUCT-001","compound":null,"target":"KRAS P01116 HRAS P01112 NRAS P01111 PPIA P62937","status":"PARTIAL","tier":"C computational","note":"AlphaFold pLDDT KRAS 91.5 HRAS 91.9 NRAS 92.1 cyclophilin 98.1"}
